@@ -68,6 +68,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans
 .container{max-width:640px;margin:0 auto}
 h1{text-align:center;font-size:22px;margin:10px 0 6px}
 .sub{text-align:center;color:#888;font-size:13px;margin-bottom:18px}
+.clock{text-align:center;color:#3168e0;font-size:15px;font-weight:600;letter-spacing:.5px;margin-bottom:18px;font-variant-numeric:tabular-nums}
 .card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .mood-pick{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px}
 .mood-btn{font-size:30px;border:none;background:none;cursor:pointer;padding:6px 12px;border-radius:10px;transition:all .15s}
@@ -105,6 +106,7 @@ h1{text-align:center;font-size:22px;margin:10px 0 6px}
 <div class="container">
 <h1>\U0001f4cb Mood Tracker</h1>
 <p class="sub">\u8bb0\u5f55\u4f60\u7684\u5fc3\u60c5\uff0c\u67e5\u770b\u7edf\u8ba1\u8d8b\u52bf</p>
+<div id="clock" class="clock"></div>
 
 <div class="card">
 <div class="mood-pick" id="moodPick">
@@ -138,6 +140,20 @@ h1{text-align:center;font-size:22px;margin:10px 0 6px}
 var selScore=0;
 var MOODS={{ MOODS_JSON | safe }};
 var COLORS={5:'#4caf50',4:'#8bc34a',3:'#ffc107',2:'#ff9800',1:'#f44336'};
+var WEEK_CN=['\u65e5','\u4e00','\u4e8c','\u4e09','\u56db','\u4e94','\u516d'];
+function pad2(n){return n<10?'0'+n:''+n;}
+function renderClock(){
+  var t=new Date(Date.now()+8*3600*1000);
+  var y=t.getUTCFullYear();
+  var mo=pad2(t.getUTCMonth()+1);
+  var d=pad2(t.getUTCDate());
+  var w=WEEK_CN[t.getUTCDay()];
+  var hh=pad2(t.getUTCHours());
+  var mm=pad2(t.getUTCMinutes());
+  var ss=pad2(t.getUTCSeconds());
+  var el=document.getElementById('clock');
+  if(el){el.textContent=y+'-'+mo+'-'+d+' \u661f\u671f'+w+' '+hh+':'+mm+':'+ss;}
+}
 function renderPicker(){
   var h='';
   MOODS.forEach(function(m){
@@ -192,6 +208,8 @@ function renderStats(st){
 }
 renderPicker();
 loadAll();
+renderClock();
+setInterval(renderClock,1000);
 </script>
 </body>
 </html>
